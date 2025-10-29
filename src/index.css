@@ -1,0 +1,361 @@
+@import "tailwindcss";
+
+/* ====================================
+   AI Growth Lab Hub - Design System
+   Doble respiración: Neón/Cyberpunk ↔ Foco
+   ==================================== */
+
+@theme {
+  /* === Tipografía === */
+  --font-sans: "Inter", "Geist", system-ui, -apple-system, sans-serif;
+
+  /* === Espaciado (Grid 8pt) === */
+  --spacing-xs: 0.25rem;   /* 4px */
+  --spacing-sm: 0.5rem;    /* 8px */
+  --spacing-md: 1rem;      /* 16px */
+  --spacing-lg: 1.5rem;    /* 24px */
+  --spacing-xl: 2rem;      /* 32px */
+  --spacing-2xl: 3rem;     /* 48px */
+  --spacing-3xl: 4rem;     /* 64px */
+
+  /* === Colores Base (Modo Neón) === */
+  --color-background-base: #0B0F14;
+  --color-surface: #121826;
+  --color-surface-elevated: #1A2234;
+  --color-border: #2A3442;
+
+  --color-text-primary: #E6EDF7;
+  --color-text-secondary: #9CA3AF;
+  --color-text-muted: #6B7280;
+
+  --color-primary: #7CFFB2;        /* Neón menta */
+  --color-primary-glow: rgba(124, 255, 178, 0.4);
+  --color-accent: #FF3D9A;         /* Magenta */
+  --color-accent-glow: rgba(255, 61, 154, 0.4);
+
+  --color-success: #35D07F;
+  --color-warning: #FFB020;
+  --color-error: #FF5C5C;
+
+  /* === Modo Foco (reducción de saturación y glow) === */
+  --color-focus-primary: #6CD4A0;     /* -20% saturación */
+  --color-focus-accent: #E63A8F;      /* -20% saturación */
+  --color-focus-surface: #0F1419;     /* Más mate */
+  --color-focus-border: #1F2937;      /* Más sutil */
+}
+
+/* ====================================
+   Reset & Base
+   ==================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background-color: var(--color-background-base);
+  min-height: 100vh;
+}
+
+/* ====================================
+   Tipografía - Jerarquía
+   ==================================== */
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);  /* 32-48px responsive */
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 4vw, 2rem);  /* 24-32px */
+  line-height: 1.25;
+  font-weight: 600;
+  margin: 0;
+}
+
+h3 {
+  font-size: clamp(1.25rem, 3vw, 1.5rem);  /* 20-24px */
+  line-height: 1.3;
+  font-weight: 600;
+  margin: 0;
+}
+
+h4 {
+  font-size: 1.125rem;  /* 18px */
+  line-height: 1.4;
+  font-weight: 500;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.caption {
+  font-size: 0.8125rem;  /* 13px */
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
+/* ====================================
+   Modo Neón (por defecto)
+   ==================================== */
+
+:root {
+  --current-primary: var(--color-primary);
+  --current-accent: var(--color-accent);
+  --current-surface: var(--color-surface);
+  --current-border: var(--color-border);
+  --glow-enabled: 1;
+}
+
+/* Glow effects para modo neón */
+.glow-primary {
+  box-shadow: 0 0 20px var(--color-primary-glow);
+}
+
+.glow-accent {
+  box-shadow: 0 0 20px var(--color-accent-glow);
+}
+
+/* ====================================
+   Modo Foco
+   ==================================== */
+
+[data-mode="focus"] {
+  --current-primary: var(--color-focus-primary);
+  --current-accent: var(--color-focus-accent);
+  --current-surface: var(--color-focus-surface);
+  --current-border: var(--color-focus-border);
+  --glow-enabled: 0;
+}
+
+[data-mode="focus"] .glow-primary,
+[data-mode="focus"] .glow-accent {
+  box-shadow: none;
+}
+
+[data-mode="focus"] body {
+  background-color: var(--color-focus-surface);
+}
+
+/* Aumentar line-height en modo foco para mejor legibilidad */
+[data-mode="focus"] p,
+[data-mode="focus"] .body-text {
+  line-height: 1.7;
+}
+
+[data-mode="focus"] h1,
+[data-mode="focus"] h2,
+[data-mode="focus"] h3 {
+  letter-spacing: normal;
+}
+
+/* ====================================
+   Motion & Transiciones
+   ==================================== */
+
+.transition-base {
+  transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-spring {
+  transition: all 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Reducir motion en modo foco */
+[data-mode="focus"] * {
+  animation-duration: 150ms !important;
+  transition-duration: 150ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ====================================
+   Accesibilidad
+   ==================================== */
+
+/* Focus visible para navegación con teclado */
+*:focus-visible {
+  outline: 3px solid var(--current-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Áreas táctiles mínimas (44px) */
+button,
+a,
+input,
+select,
+textarea {
+  min-height: 2.75rem;  /* 44px */
+  min-width: 2.75rem;
+}
+
+/* ====================================
+   Componentes Base
+   ==================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: all 250ms ease-in-out;
+  min-height: 2.75rem;
+}
+
+.btn-primary {
+  background-color: var(--current-primary);
+  color: var(--color-background-base);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px var(--color-primary-glow);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+[data-mode="focus"] .btn-primary:hover {
+  box-shadow: none;
+  opacity: 0.9;
+}
+
+.card {
+  background-color: var(--current-surface);
+  border: 1px solid var(--current-border);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  transition: all 250ms ease-in-out;
+}
+
+.card:hover {
+  border-color: var(--current-primary);
+  transform: translateY(-2px);
+}
+
+[data-mode="focus"] .card:hover {
+  transform: none;
+}
+
+/* ====================================
+   Estados de Carga y Feedback
+   ==================================== */
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.loading {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface) 0%,
+    var(--color-surface-elevated) 50%,
+    var(--color-surface) 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 0.5rem;
+}
+
+/* ====================================
+   Scrollbar personalizado
+   ==================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--current-primary);
+}
+
+/* ====================================
+   Utilidades
+   ==================================== */
+
+.text-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--current-primary) 0%,
+    var(--current-accent) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.border-gradient {
+  border: 2px solid transparent;
+  background-image:
+    linear-gradient(var(--current-surface), var(--current-surface)),
+    linear-gradient(135deg, var(--current-primary), var(--current-accent));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+/* Screen reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
