@@ -1,0 +1,15 @@
+# Generated responses
+responses/*.html
+responses/*.mp3
+!responses/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+venv/
+.venv/
+
+# Don't commit API keys if added to config
+# config.json  # Uncomment if you add your API key to config
